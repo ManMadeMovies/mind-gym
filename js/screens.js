@@ -4,7 +4,7 @@ const Screens = (() => {
   const DOMAIN_NAMES = { focus: 'Focus', speed: 'Processing speed', memory: 'Memory', reading: 'Reading', tables: 'Times tables' };
   const DOMAINS = ['focus', 'speed', 'memory', 'reading'];
   // Areas that go into the daily workout (reading is optional, see Settings).
-  const workoutDomains = () => DOMAINS.filter((d) => d !== 'reading' || Store.settings.reading);
+  const workoutDomains = () => DOMAINS.filter((d) => d !== 'reading' || Store.settings.reading !== false);
   const app = () => document.getElementById('app');
   const byId = (id) => Exercises.find((e) => e.id === id);
   const DAY = 86400000;
@@ -252,7 +252,7 @@ const Screens = (() => {
       el('h1', {}, 'Settings'),
       choice('Daily goal', 'dailyGoalMinutes', [5, 10, 15, 20, 30], (m) => `${m} minutes`),
       choice('Workout size', 'workoutSize', ['standard', 'long'], (v) => (v === 'long' ? 'Long (2 games per area + tables)' : 'Standard (1 game per area + tables)')),
-      el('label', { class: 'setting' }, el('span', {}, 'Include reading in the daily workout'), el('input', { type: 'checkbox', checked: s.reading, onchange: (e) => { s.reading = e.target.checked; Store.save(); } })),
+      el('label', { class: 'setting' }, el('span', {}, 'Include reading in the daily workout'), el('input', { type: 'checkbox', checked: s.reading !== false, onchange: (e) => { s.reading = e.target.checked; Store.save(); } })),
       choice('Times-table "fast" answer', 'fluencySeconds', [2, 3, 4, 5, 6], (x) => `under ${x} seconds`),
       el('label', { class: 'setting' }, el('span', {}, 'Sound'), el('input', { type: 'checkbox', checked: s.sound, onchange: (e) => { s.sound = e.target.checked; Store.save(); } }))),
     el('section', { class: 'card' },
