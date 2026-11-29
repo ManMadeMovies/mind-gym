@@ -29,9 +29,11 @@ To move progress between PC and phone: **Settings → Download backup**, then **
 | Speed | Quick Flash | Useful-field-of-view drill, like the ACTIVE study's speed training |
 | Memory | N-Back | Single then dual n-back (working memory) |
 | Memory | Pattern Span | Corsi blocks, forwards then backwards |
+| Reading (optional) | Paced Reading | A highlight sweeps through a short original story at a set speed, then 4 comprehension questions; speed (140 → 425 wpm) only rises while comprehension stays high |
+| Reading (optional) | Word Flash | Recognise a briefly flashed word among look-alikes (form / from / foam / farm) |
 | Bonus | Times Tables | Spaced retrieval practice (Leitner boxes), 3 new facts at a time |
 
-**Daily workout** = one game per area (the one you played least recently) + times tables, about 8–12 minutes. Settings has a longer version.
+**Daily workout** = one game per area (the one you played least recently) + times tables, about 10–15 minutes. Reading can be switched off for the workout in Settings, and Settings has a longer version.
 
 ## How difficulty adapts (`js/adaptive.js`)
 

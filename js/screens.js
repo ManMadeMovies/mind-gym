@@ -1,8 +1,10 @@
 // Screens: home, workout, progress, settings, about.
 const Screens = (() => {
   const { el } = UI;
-  const DOMAIN_NAMES = { focus: 'Focus', speed: 'Processing speed', memory: 'Memory', tables: 'Times tables' };
-  const DOMAINS = ['focus', 'speed', 'memory'];
+  const DOMAIN_NAMES = { focus: 'Focus', speed: 'Processing speed', memory: 'Memory', reading: 'Reading', tables: 'Times tables' };
+  const DOMAINS = ['focus', 'speed', 'memory', 'reading'];
+  // Areas that go into the daily workout (reading is optional, see Settings).
+  const workoutDomains = () => DOMAINS.filter((d) => d !== 'reading' || Store.settings.reading);
   const app = () => document.getElementById('app');
   const byId = (id) => Exercises.find((e) => e.id === id);
   const DAY = 86400000;
@@ -77,7 +79,7 @@ const Screens = (() => {
   function workoutPlan() {
     const perDomain = Store.settings.workoutSize === 'long' ? 2 : 1;
     const out = [];
-    for (const d of DOMAINS) {
+    for (const d of workoutDomains()) {
       const exs = Exercises.filter((e) => e.domain === d).sort((a, b) => lastPlayed(a.id) - lastPlayed(b.id));
       out.push(...exs.slice(0, perDomain));
     }
@@ -162,6 +164,7 @@ const Screens = (() => {
             row('Focus accuracy', thisW.domainAcc.focus, lastW.domainAcc.focus, pct),
             row('Speed accuracy', thisW.domainAcc.speed, lastW.domainAcc.speed, pct),
             row('Memory accuracy', thisW.domainAcc.memory, lastW.domainAcc.memory, pct),
+            row('Reading comprehension', thisW.domainAcc.reading, lastW.domainAcc.reading, pct),
             row('Levels gained', thisW.levelsUp, lastW.levelsUp),
             row('Levels eased off', thisW.levelsDown, lastW.levelsDown),
             row('Times-table facts learned', thisW.factsGained, lastW.factsGained))),
@@ -249,6 +252,7 @@ const Screens = (() => {
       el('h1', {}, 'Settings'),
       choice('Daily goal', 'dailyGoalMinutes', [5, 10, 15, 20, 30], (m) => `${m} minutes`),
       choice('Workout size', 'workoutSize', ['standard', 'long'], (v) => (v === 'long' ? 'Long (2 games per area + tables)' : 'Standard (1 game per area + tables)')),
+      el('label', { class: 'setting' }, el('span', {}, 'Include reading in the daily workout'), el('input', { type: 'checkbox', checked: s.reading, onchange: (e) => { s.reading = e.target.checked; Store.save(); } })),
       choice('Times-table "fast" answer', 'fluencySeconds', [2, 3, 4, 5, 6], (x) => `under ${x} seconds`),
       el('label', { class: 'setting' }, el('span', {}, 'Sound'), el('input', { type: 'checkbox', checked: s.sound, onchange: (e) => { s.sound = e.target.checked; Store.save(); } }))),
     el('section', { class: 'card' },
@@ -273,6 +277,7 @@ const Screens = (() => {
         el('li', {}, el('b', {}, 'Focus: '), 'Arrow Focus (flanker task: ignore distractions), Hold Fire (go/no-go: stop impulsive reactions), Color Clash (Stroop: override automatic reading, plus rule switching).'),
         el('li', {}, el('b', {}, 'Processing speed: '), 'Symbol Code (symbol-digit coding, a classic speed test) and Quick Flash (a useful-field-of-view drill, like the speed training in the long-running ACTIVE study).'),
         el('li', {}, el('b', {}, 'Memory: '), 'N-Back (working memory, single then dual) and Pattern Span (Corsi blocks, forwards then backwards).'),
+        el('li', {}, el('b', {}, 'Reading (optional): '), 'Paced Reading (a highlight sweeps through a short story at a set speed, then 4 questions check you understood it; speed only rises while understanding stays high) and Word Flash (recognise a briefly flashed word among look-alikes). Turn it on or off for the daily workout in Settings.'),
         el('li', {}, el('b', {}, 'Times tables: '), 'spaced retrieval practice with flashcard-style boxes. You learn 3 facts at a time; quick correct answers push a fact to longer gaps (1, 2, 5, then 14 days); a mistake brings it back to the start.')),
       el('h3', {}, 'How difficulty adjusts'),
       el('ul', {},

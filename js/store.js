@@ -6,6 +6,7 @@ const Store = (() => {
     fluencySeconds: 3,      // a times-table answer this fast counts as "known by memory"
     workoutSize: 'standard', // 'standard' = 1 game per area + tables, 'long' = 2 per area + tables
     sound: true,
+    reading: true,          // include a Reading game in the daily workout
     dailyGoalMinutes: 10,
   };
 
