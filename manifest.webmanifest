@@ -1,0 +1,13 @@
+{
+  "name": "Mind Gym",
+  "short_name": "Mind Gym",
+  "description": "Daily adaptive training for focus, processing speed, memory and times tables.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121317",
+  "theme_color": "#14161c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

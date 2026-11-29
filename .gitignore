@@ -1,0 +1,6 @@
+# personal progress backups never go in the repo
+mind-gym-backup-*.json
+*.backup.json
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
